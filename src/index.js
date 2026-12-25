@@ -1,19 +1,22 @@
-import { getOptions } from 'loader-utils';
-import { validate } from 'schema-utils';
+'use strict';
 
-import schema from './options.json';
-
-export default function loader() {
+module.exports = function loader() {
   return '';
-}
+};
 
-export function pitch() {
-  const options = getOptions(this);
+// The pitch returns first, so webpack never reads the file or runs the loaders after this one.
+module.exports.pitch = function pitch() {
+  const { query } = this;
 
-  validate(schema, options, {
-    name: 'Null Loader',
-    baseDataPath: 'options',
-  });
+  // `?` and `?{}` are inline queries that carry no options.
+  const hasOptions =
+    typeof query === 'string'
+      ? !/^(\?(\{\s*\})?)?$/.test(query)
+      : Object.keys(query ?? {}).length > 0;
+
+  if (hasOptions) {
+    throw new Error('null-loader has no options, but some were given.');
+  }
 
   return '';
-}
+};

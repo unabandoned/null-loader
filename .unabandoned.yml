@@ -1,0 +1,24 @@
+schema: 1
+
+package: "@unabandoned/null-loader"
+
+upstream:
+  repo: webpack-contrib/null-loader
+  reason: "no release since 4.0.1 in October 2020"
+
+summary: >-
+  A webpack loader that returns an empty module, to leave a file out of a bundle.
+
+why-forked: >-
+  Docusaurus 3 still loads null-loader, and upstream holds it on loader-utils 2 and
+  schema-utils 3, only to check that it was given no options. The fork makes that check
+  itself, so it has no dependencies, and drops the Babel build.
+
+used-by:
+  - consumer: TheTechNetwork/obico-server
+    purpose: >-
+      the documentation website, through @docusaurus/bundler
+
+status: active
+
+tags: [webpack, loader, docusaurus]
