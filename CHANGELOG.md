@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.0.0](https://github.com/unabandoned/null-loader/compare/null-loader-v4.0.1...null-loader-v5.0.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* onboard as @unabandoned/null-loader on webpack 5 ([#1](https://github.com/unabandoned/null-loader/issues/1))
+
+### Features
+
+* onboard as @unabandoned/null-loader on webpack 5 ([#1](https://github.com/unabandoned/null-loader/issues/1)) ([ab064b5](https://github.com/unabandoned/null-loader/commit/ab064b5396ac798b4751597da7946ce589f23bcf))
+
 ### [4.0.1](https://github.com/webpack-contrib/null-loader/compare/v4.0.0...v4.0.1) (2020-10-09)
 
 ### Chore
