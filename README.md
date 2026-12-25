@@ -1,23 +1,24 @@
-# DEPREACTED
-
-https://webpack.js.org/configuration/resolve/#resolvealias. Setting `resolve.alias.package` to `false` will tell webpack@5 to ignore a module.
-
----
-
-<div align="center">
-  <a href="https://github.com/webpack/webpack">
-    <img width="200" height="200" src="https://webpack.js.org/assets/icon-square-big.svg">
-  </a>
-</div>
-
-[![npm][npm]][npm-url]
-[![node][node]][node-url]
-[![deps][deps]][deps-url]
-[![tests][tests]][tests-url]
-[![chat][chat]][chat-url]
-[![size][size]][size-url]
-
 # null-loader
+
+> **This is the `unabandoned` fork.** Upstream `null-loader` has not released since 4.0.1 (October 2020).
+> This fork is published as
+> [`@unabandoned/null-loader`](https://www.npmjs.com/package/@unabandoned/null-loader). To switch without
+> touching your webpack config, alias it:
+>
+> ```bash
+> npm install null-loader@npm:@unabandoned/null-loader
+> ```
+>
+> What changed since 4.0.1:
+>
+> - It has no dependencies.
+> - It needs webpack 5 and Node 22.12 or later.
+> - The loader itself is the CommonJS export, with no `default` property.
+>
+> Report problems with the fork [here](https://github.com/unabandoned/null-loader/issues), not upstream.
+
+For new webpack 5 projects, prefer setting
+[`resolve.alias`](https://webpack.js.org/configuration/resolve/#resolvealias) to `false` for the module.
 
 A webpack loader that returns an empty module.
 
@@ -30,7 +31,7 @@ need, so removing it will cause no loss in functionality.
 To begin, you'll need to install `null-loader`:
 
 ```console
-$ npm install null-loader --save-dev
+$ npm install null-loader@npm:@unabandoned/null-loader --save-dev
 ```
 
 Then add the loader to your `webpack` config. For example:
@@ -55,27 +56,6 @@ module.exports = {
 
 And run `webpack` via your preferred method.
 
-## Contributing
-
-Please take a moment to read our contributing guidelines if you haven't yet done so.
-
-[CONTRIBUTING](./.github/CONTRIBUTING.md)
-
 ## License
 
 [MIT](./LICENSE)
-
-[npm]: https://img.shields.io/npm/v/null-loader.svg
-[npm-url]: https://npmjs.com/package/null-loader
-[node]: https://img.shields.io/node/v/null-loader.svg
-[node-url]: https://nodejs.org
-[deps]: https://david-dm.org/webpack-contrib/null-loader.svg
-[deps-url]: https://david-dm.org/webpack-contrib/null-loader
-[tests]: https://github.com/webpack-contrib/null-loader/workflows/null-loader/badge.svg
-[tests-url]: https://github.com/webpack-contrib/null-loader/actions
-[cover]: https://codecov.io/gh/webpack-contrib/null-loader/branch/master/graph/badge.svg
-[cover-url]: https://codecov.io/gh/webpack-contrib/null-loader
-[chat]: https://img.shields.io/badge/gitter-webpack%2Fwebpack-brightgreen.svg
-[chat-url]: https://gitter.im/webpack/webpack
-[size]: https://packagephobia.now.sh/badge?p=null-loader
-[size-url]: https://packagephobia.now.sh/result?p=null-loader

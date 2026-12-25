@@ -1,46 +1,54 @@
-import {
-  getCompiler,
-  compile,
-  getModuleSource,
-  getExecutedCode,
-} from './helpers/index';
+'use strict';
 
-describe('null-loader', () => {
-  it('should works', async () => {
-    const compiler = getCompiler('./fixture.js');
-    const stats = await compile(compiler);
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
 
-    expect(getModuleSource('./fixture.js', stats)).toMatchSnapshot('module');
-    expect(getExecutedCode('main.bundle.js', compiler, stats)).toMatchSnapshot(
-      'result'
-    );
-    expect(stats.compilation.warnings).toMatchSnapshot('warnings');
-    expect(stats.compilation.errors).toMatchSnapshot('errors');
+const loader = require('..');
+const compile = require('./compile');
+
+const build = (source, options) =>
+  compile(source, {
+    rules: [
+      {
+        test: /foo\.js$|\.css$/,
+        use: [{ loader: 'loader-under-test', options }],
+      },
+    ],
   });
 
-  it('should works as inline loader', async () => {
-    const compiler = getCompiler('./inline-loader.js');
-    const stats = await compile(compiler);
+const isEmpty = ({ exported, errors }) => {
+  assert.deepEqual(errors, []);
+  assert.deepEqual(Object.keys(exported), []);
+};
 
-    expect(getModuleSource('./inline-loader.js', stats)).toMatchSnapshot(
-      'module'
-    );
-    expect(getExecutedCode('main.bundle.js', compiler, stats)).toMatchSnapshot(
-      'result'
-    );
-    expect(stats.compilation.warnings).toMatchSnapshot('warnings');
-    expect(stats.compilation.errors).toMatchSnapshot('errors');
-  });
+test('exports the loader itself', () => {
+  assert.equal(typeof loader, 'function');
+  assert.equal(loader(), '');
+});
 
-  it('should works with not js modules', async () => {
-    const compiler = getCompiler('./fixture2.js');
-    const stats = await compile(compiler);
+test('empties a JavaScript module without running it', async () => {
+  isEmpty(await build("module.exports = require('./foo.js');"));
+});
 
-    expect(getModuleSource('./fixture2.js', stats)).toMatchSnapshot('module');
-    expect(getExecutedCode('main.bundle.js', compiler, stats)).toMatchSnapshot(
-      'result'
-    );
-    expect(stats.compilation.warnings).toMatchSnapshot('warnings');
-    expect(stats.compilation.errors).toMatchSnapshot('errors');
-  });
+test('empties a file webpack could not parse', async () => {
+  isEmpty(await build("module.exports = require('./fixture.css');"));
+});
+
+test('works as an inline loader', async () => {
+  isEmpty(await compile("module.exports = require('loader-under-test!./foo.js');"));
+});
+
+test('accepts empty options', async () => {
+  isEmpty(await build("module.exports = require('./foo.js');", {}));
+  isEmpty(await compile("module.exports = require('loader-under-test?!./foo.js');"));
+});
+
+test('rejects options, as an object or a query', async () => {
+  const object = await build("require('./foo.js');", { unknown: true });
+  const query = await compile("require('loader-under-test?unknown!./foo.js');");
+
+  for (const { errors } of [object, query]) {
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /null-loader has no options/);
+  }
 });
