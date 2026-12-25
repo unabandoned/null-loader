@@ -1,6 +1,6 @@
 {
   "name": "@unabandoned/null-loader",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "description": "A webpack loader that returns an empty module",
   "homepage": "https://github.com/unabandoned/null-loader#readme",
   "repository": {
